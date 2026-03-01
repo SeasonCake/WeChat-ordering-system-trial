@@ -1,0 +1,7 @@
+{
+  "name": "table_counts",
+  "dependencies": {},
+  "extensions": {
+    "uni-cloud-jql": {}
+  }
+}

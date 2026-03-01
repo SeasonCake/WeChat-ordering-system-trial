@@ -1,0 +1,35 @@
+{
+	"bsonType": "object",
+	"required": ["table_number"],
+	"permission": {
+		"read": true,
+		"create": "'admin' in auth.role",
+		"update": "'admin' in auth.role",
+		"delete": "'admin' in auth.role"
+	},
+	"properties": {
+		"_id": {
+			"description": "ID，系统自动生成"
+		},
+		"table_number": {
+			"bsonType": "int",
+			"title": "桌号",
+			"description": "餐桌编号"
+		},
+		"qrcode_url": {
+			"bsonType": "string",
+			"title": "小程序码",
+			"description": "小程序码云存储fileID"
+		},
+		"scene": {
+			"bsonType": "string",
+			"title": "场景值",
+			"description": "小程序码scene参数"
+		},
+		"create_time": {
+			"bsonType": "timestamp",
+			"title": "创建时间",
+			"description": "记录创建时间戳"
+		}
+	}
+}
