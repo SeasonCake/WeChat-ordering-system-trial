@@ -1,99 +1,110 @@
-# 七云菜馆智能点餐系统
+# WeChat Smart Ordering System
 
-基于 **uni-app** + **uniCloud** 的微信小程序点餐系统，包含客户端小程序和后台管理系统。
+A full-stack WeChat Mini Program restaurant ordering system featuring QR code-based table seating, real-time menu browsing, and an admin backend for table management — built with **uni-app**, **uView UI**, and **uniCloud**.
 
-## 项目结构
+## Preview
+
+<p align="center">
+  <img src="screenshots/mini-program-home.png" alt="Mini Program - Home" width="280" />
+  &nbsp;&nbsp;&nbsp;&nbsp;
+  <img src="screenshots/admin-table-qrcode.png" alt="Admin - Table QR Code Management" width="560" />
+</p>
+<p align="center">
+  <em>Left: Mini Program Home &nbsp;|&nbsp; Right: Admin — Table QR Code Management</em>
+</p>
+
+## Features
+
+### Mini Program (Customer-facing)
+- Home page with promotional banner carousel
+- **Dine-in** and **Takeout** ordering modes
+- Scan table QR code to auto-seat (parses `scene` param)
+- Categorized menu with real-time cart (add/remove/clear)
+- Order settlement with guest count, delivery time, and custom notes
+- Order history and detail view
+
+### Admin Backend (uni-admin)
+- Table number CRUD management
+- **One-click QR code generation** via WeChat API (`getUnlimitedQRCode`)
+- QR code images stored in uniCloud cloud storage
+- Image preview in table list
+
+## Tech Stack
+
+| Layer | Technology |
+|-------|-----------|
+| Frontend | uni-app (Vue 2) + uView UI |
+| Cloud Services | uniCloud (Alibaba Cloud) |
+| Database | uniCloud Cloud Database |
+| Storage | uniCloud Cloud Storage |
+| QR Code API | WeChat `getUnlimitedQRCode` |
+
+## Project Structure
 
 ```
-├── wechat menu order mini-program/   # 微信小程序（客户端）
+├── wechat_menu_order_mini-program/    # Mini Program (client)
 │   ├── pages/
-│   │   ├── index/          # 首页（Banner、堂食/外卖入口、扫码入座）
-│   │   ├── menu/           # 点餐页（分类菜单、购物车）
-│   │   ├── order/          # 订单列表
-│   │   └── my/             # 个人中心
+│   │   ├── index/           # Home (banner, dine-in/takeout, scan-to-seat)
+│   │   ├── menu/            # Menu & Cart
+│   │   ├── order/           # Order history
+│   │   └── my/              # User profile
 │   ├── subPack/
-│   │   ├── index/          # 确认订单、支付成功
-│   │   └── order/          # 订单详情
-│   ├── common/menu.js      # 菜品数据
-│   └── uniCloud-aliyun/    # 云函数 & 数据库
+│   │   ├── index/           # Order settlement, payment success
+│   │   └── order/           # Order detail
+│   ├── common/menu.js       # Menu data (7 categories, 27 dishes)
+│   └── uniCloud-aliyun/     # Cloud functions & DB schemas
 │
-└── supervior_onboard/               # 后台管理系统（uni-admin）
-    ├── pages/table_num/     # 桌号二维码管理（新增/编辑/列表）
-    └── uniCloud-aliyun/     # 云函数 & 数据库
+└── supervior_onboard/                 # Admin Backend (uni-admin)
+    ├── pages/table_num/      # Table QR code management (add/edit/list)
+    └── uniCloud-aliyun/      # Cloud functions & DB schemas
 ```
 
-## 技术栈
+## Getting Started
 
-- **前端框架**: uni-app (Vue 2)
-- **UI 组件库**: uView UI
-- **云服务**: uniCloud (阿里云)
-- **数据库**: uniCloud 云数据库
-- **云存储**: uniCloud 云存储（小程序码图片）
-
-## 功能特性
-
-### 客户端小程序
-- 首页 Banner 轮播、堂食/外卖入口
-- 扫描桌号小程序码自动入座
-- 分类菜单浏览与点餐
-- 购物车管理（加减、清空）
-- 订单确认（用餐人数/配送时间/留言）
-- 订单历史与详情查看
-
-### 后台管理系统
-- 桌号管理（增删改查）
-- 一键生成桌号小程序码
-- 小程序码图片云存储
-- 列表页图片预览
-
-## 快速开始
-
-### 前置要求
+### Prerequisites
 - [HBuilderX](https://www.dcloud.io/hbuilderx.html)
-- [微信开发者工具](https://developers.weixin.qq.com/miniprogram/dev/devtools/download.html)
-- uniCloud 阿里云服务空间
+- [WeChat DevTools](https://developers.weixin.qq.com/miniprogram/dev/devtools/download.html)
+- A uniCloud (Alibaba Cloud) service space
 
-### 配置
+### Configuration
 
-1. **微信小程序 AppID**
+1. **WeChat Mini Program AppID**
 
-   在以下文件中将 `YOUR_WX_APPID` 替换为你的小程序 AppID：
-   - `wechat menu order mini-program/manifest.json` → `mp-weixin.appid`
+   Replace `YOUR_WX_APPID` with your AppID in:
+   - `wechat_menu_order_mini-program/manifest.json` → `mp-weixin.appid`
    - `supervior_onboard/manifest.json` → `mp-weixin.appid`
 
-2. **云函数配置**
+2. **Cloud Function Credentials**
 
-   在以下文件中配置微信开发者凭证：
-   - `wechat menu order mini-program/uniCloud-aliyun/cloudfunctions/table_counts/index.obj.js`
-   - `supervior_onboard/uniCloud-aliyun/cloudfunctions/table_counts/index.obj.js`
+   In both projects' `uniCloud-aliyun/cloudfunctions/table_counts/index.obj.js`, replace `YOUR_WX_APPID` and `YOUR_WX_SECRET` with your actual credentials, or configure via environment variables `WX_APPID` / `WX_SECRET`.
 
-   将 `YOUR_WX_APPID` 和 `YOUR_WX_SECRET` 替换为实际值，或通过环境变量 `WX_APPID` / `WX_SECRET` 配置。
+3. **Link Cloud Service Space**
 
-3. **关联云服务空间**
+   In HBuilderX, right-click the `uniCloud-aliyun` folder → Link to cloud service space (both projects must use the same space).
 
-   在 HBuilderX 中右键 `uniCloud-aliyun` 目录 → 关联云服务空间（两个项目需关联同一空间）。
+4. **Deploy Cloud Functions & Schema**
+   - Right-click `cloudfunctions/table_counts` → Upload & Deploy
+   - Right-click `database/table_num.schema.json` → Upload DB Schema
 
-4. **上传云函数 & Schema**
-   - 右键 `cloudfunctions/table_counts` → 上传部署
-   - 右键 `database/table_num.schema.json` → 上传 DB Schema
+### Run
 
-### 运行
+| Target | Steps |
+|--------|-------|
+| Mini Program | HBuilderX → Run → Run to Mini Program Simulator → WeChat DevTools |
+| H5 Preview | HBuilderX → Run → Run to Browser |
+| Admin Backend | Open `supervior_onboard` in HBuilderX → Run to Browser |
 
-- **小程序**: HBuilderX → 运行 → 运行到小程序模拟器 → 微信开发者工具
-- **H5 预览**: HBuilderX → 运行 → 运行到浏览器
-- **后台管理**: HBuilderX 打开 `supervior_onboard` → 运行到浏览器
+## Menu Categories
 
-## 菜单分类
-
-| 分类 | 菜品数量 | 示例 |
-|------|---------|------|
-| 特色推荐 | 4 | 宫保鸡丁、水煮鱼、红烧排骨 |
-| 川味麻辣风 | 4 | 干煸芸豆、麻婆豆腐、鱼香肉丝 |
-| 家常小炒 | 4 | 糖醋里脊、京酱肉丝、回锅肉 |
-| 时蔬素菜 | 5 | 酸辣土豆丝、凉拌黄瓜、皮蛋豆腐 |
-| 凉菜拼盘 | 3 | 蒜泥白肉、拍黄瓜、凉拌木耳 |
-| 汤品主食 | 4 | 米饭、馒头、酸辣汤、疙瘩汤 |
-| 饮品 | 3 | 酸梅汤、柠檬蜂蜜水、现磨豆浆 |
+| Category | Dishes | Examples |
+|----------|--------|----------|
+| Chef's Special | 4 | Kung Pao Chicken, Boiled Fish, Braised Pork Ribs |
+| Sichuan Spicy | 4 | Dry-Fried Green Beans, Mapo Tofu, Yu Xiang Pork |
+| Home-Style Stir-Fry | 4 | Sweet & Sour Pork, Shredded Pork in Beijing Sauce |
+| Fresh Vegetables | 5 | Shredded Potato, Cucumber Salad, Century Egg Tofu |
+| Cold Dishes | 3 | Garlic Pork, Smashed Cucumber, Wood Ear Salad |
+| Soups & Staples | 4 | Rice, Steamed Buns, Hot & Sour Soup |
+| Beverages | 3 | Plum Juice, Lemon Honey Water, Fresh Soy Milk |
 
 ## License
 
